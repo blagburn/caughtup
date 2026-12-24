@@ -1,0 +1,126 @@
+/* /signin only (specs/google-sign-in.md C.2). Global tokens live in globals.css. */
+
+.error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-ink);
+  background: var(--color-card);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.9375rem;
+}
+
+.demoLink {
+  margin: 8px 0 0;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.9375rem;
+}
+
+.demoLink a {
+  color: var(--color-byline);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.demoLink a:hover {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.demoLink a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.x {
+  margin: 16px 0 0;
+}
+
+.google {
+  margin: 12px 0 0;
+}
+
+/* Google's light-theme sign-in button: white fill, grey stroke, dark label. */
+.xButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid var(--color-ink);
+  border-radius: 4px;
+  background: var(--color-ink);
+  color: var(--color-card);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.xButton:hover {
+  opacity: 0.92;
+}
+
+.xButton:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.xMark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.googleButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1f1f1f;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.googleButton:hover {
+  background: #f8f9fa;
+}
+
+.googleButton:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.googleMark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* A rule with the fallback label centred on it. */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+  color: var(--color-byline);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-rule);
+}

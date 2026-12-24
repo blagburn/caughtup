@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "slot": "evening",
+  "publishedAt": "2026-12-21T00:30:00Z",
+  "nextEditionAt": "2026-12-21T12:30:00Z",
+  "readsUsed": 18,
+  "sections": [
+    {
+      "key": "front",
+      "title": "Front Page",
+      "stories": [
+        {
+          "key": "front-chip-benchmark",
+          "kicker": "AI & Tech",
+          "headline": "A new chip benchmark suite stresses real inference workloads",
+          "summary": "The suite mixes batch and streaming jobs instead of synthetic GEMM scores. Early adopters say it tracks production latency more closely than legacy leaderboards.",
+          "why": "Lead story across your technology sections this cycle.",
+          "sources": [
+            {
+              "href": "https://x.com/chip_metrics/status/1991000000000000001",
+              "handle": "@chip_metrics",
+              "title": "Why we rebuilt the benchmark around serving, not training",
+              "postedAt": "2026-12-20T18:10:00Z"
+            },
+            {
+              "href": "https://x.com/lab_brief/status/1991000000000000002",
+              "handle": "@lab_brief",
+              "title": "First numbers on a 70B model at batch 8",
+              "postedAt": "2026-12-20T19:02:00Z"
+            }
+          ]
+        },
+        {
+          "key": "front-rates-move",
+          "kicker": "Markets",
+          "headline": "Bond yields slip after inflation print comes in cool",
+          "summary": "The ten-year yield fell 8 basis points as traders priced a softer path for policy. Equities closed mixed with tech leading and energy lagging.",
+          "why": "Biggest macro move in today's markets section.",
+          "sources": [
+            {
+              "href": "https://x.com/rates_wire/status/1991000000000000003",
+              "handle": "@rates_wire",
+              "title": "Ten-year back under 4% after the CPI surprise",
+              "postedAt": "2026-12-20T20:45:00Z"
+            },
+            {
+              "href": "https://x.com/macro_daily/status/1991000000000000004",
+              "handle": "@macro_daily",
+              "title": "What changed in the dot plot chatter",
+              "postedAt": "2026-12-20T21:00:00Z"
+            }
+          ]
+        },
+        {
+          "key": "front-mars-sample",
+          "kicker": "Science",
+          "headline": "A rover team reports organic signals in a shallow drill sample",
+          "summary": "The finding is not life, but it narrows where to hunt next season. Peer review and replication runs are scheduled for spring.",
+          "why": "Top science headline merged from multiple desks.",
+          "sources": [
+            {
+              "href": "https://x.com/planetary_news/status/1991000000000000005",
+              "handle": "@planetary_news",
+              "title": "Sample context and what the team ruled out",
+              "postedAt": "2026-12-20T16:30:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Tech",
+      "stories": [
+        {
+          "key": "ai-agent-router",
+          "kicker": "Platforms",
+          "headline": "An open router spec aims to swap models without rewriting agents",
+          "summary": "The draft covers tool calls, retries, and cost caps. Three vendors published reference implementations the same afternoon.",
+          "why": "Widely discussed among builders in this section.",
+          "sources": [
+            {
+              "href": "https://x.com/open_tools/status/1991000000000000006",
+              "handle": "@open_tools",
+              "title": "Spec v0.3 and migration notes",
+              "postedAt": "2026-12-20T14:20:00Z"
+            },
+            {
+              "href": "https://x.com/dev_releases/status/1991000000000000007",
+              "handle": "@dev_releases",
+              "title": "Reference kit for Python and TypeScript",
+              "postedAt": "2026-12-20T15:05:00Z"
+            }
+          ]
+        },
+        {
+          "key": "ai-context-window",
+          "headline": "Context windows grow, but evals still punish long threads",
+          "summary": "Researchers argue benchmarks should score retrieval, not raw token count. A companion dataset drops this week with needle-in-haystack variants.",
+          "why": "Summarizes a thread cluster from infrastructure accounts.",
+          "sources": [
+            {
+              "href": "https://x.com/eval_notes/status/1991000000000000008",
+              "handle": "@eval_notes",
+              "title": "Why length alone is a misleading metric",
+              "postedAt": "2026-12-20T12:40:00Z"
+            }
+          ]
+        },
+        {
+          "key": "ai-on-device",
+          "headline": "On-device assistants pick up a shared quantization format",
+          "summary": "Phone makers say the format cuts model swap time from minutes to seconds. Battery tests show a modest hit on sustained voice use.",
+          "why": "Merged from product and research timelines.",
+          "sources": [
+            {
+              "href": "https://x.com/device_pulse/status/1991000000000000009",
+              "handle": "@device_pulse",
+              "title": "Format overview and ship targets",
+              "postedAt": "2026-12-20T17:55:00Z"
+            },
+            {
+              "href": "https://x.com/power_lab/status/1991000000000000010",
+              "handle": "@power_lab",
+              "title": "Battery curves on a 30-minute stress test",
+              "postedAt": "2026-12-20T18:20:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "markets",
+      "title": "Markets",
+      "stories": [
+        {
+          "key": "mk-earnings-vol",
+          "kicker": "Earnings",
+          "headline": "Software names swing as guidance ranges widen for Q1",
+          "summary": "Implied volatility jumped into the close as funds hedged event risk. Analysts note more companies are giving wide brackets instead of point estimates.",
+          "why": "Dominant markets narrative in this edition.",
+          "sources": [
+            {
+              "href": "https://x.com/earnings_desk/status/1991000000000000011",
+              "handle": "@earnings_desk",
+              "title": "After-hours movers in one table",
+              "postedAt": "2026-12-20T21:30:00Z"
+            }
+          ]
+        },
+        {
+          "key": "mk-fx-dollar",
+          "headline": "Dollar eases as carry trades unwind into year-end",
+          "summary": "The basket fell 0.4% with the largest moves in high-yield crosses. Liquidity desks warn of thin books through the holiday week.",
+          "why": "FX thread merged from two macro accounts.",
+          "sources": [
+            {
+              "href": "https://x.com/fx_flow/status/1991000000000000012",
+              "handle": "@fx_flow",
+              "title": "Cross moves and positioning color",
+              "postedAt": "2026-12-20T19:40:00Z"
+            },
+            {
+              "href": "https://x.com/liquidity_note/status/1991000000000000013",
+              "handle": "@liquidity_note",
+              "title": "Holiday liquidity calendar",
+              "postedAt": "2026-12-20T20:10:00Z"
+            }
+          ]
+        },
+        {
+          "key": "mk-commodities",
+          "headline": "Copper steadies after a week of warehouse drawdowns",
+          "summary": "Inventories fell at three major hubs while Shanghai premiums ticked higher. Miners flagged shipping delays on one Pacific route.",
+          "why": "Commodities desk highlight for this slot.",
+          "sources": [
+            {
+              "href": "https://x.com/metal_tracker/status/1991000000000000014",
+              "handle": "@metal_tracker",
+              "title": "Inventory charts and route updates",
+              "postedAt": "2026-12-20T15:25:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "faith",
+      "title": "Science",
+      "stories": [
+        {
+          "key": "sci-telescope",
+          "kicker": "Space",
+          "headline": "A wide-field survey releases its first deep mosaic",
+          "summary": "The mosaic covers two square degrees at unprecedented depth. Early papers focus on gravitational lens candidates.",
+          "why": "Strong signal in science feeds this cycle.",
+          "sources": [
+            {
+              "href": "https://x.com/sky_survey/status/1991000000000000015",
+              "handle": "@sky_survey",
+              "title": "Download links and citation guide",
+              "postedAt": "2026-12-20T13:15:00Z"
+            }
+          ]
+        },
+        {
+          "key": "sci-climate-model",
+          "headline": "Climate models align closer on regional rainfall shifts",
+          "summary": "An intercomparison run cut spread in monsoon projections by a third. Authors caution that city-scale extremes still disagree.",
+          "why": "Merged from research institute accounts.",
+          "sources": [
+            {
+              "href": "https://x.com/climate_data/status/1991000000000000016",
+              "handle": "@climate_data",
+              "title": "Paper summary and data release",
+              "postedAt": "2026-12-20T11:50:00Z"
+            },
+            {
+              "href": "https://x.com/regional_lab/status/1991000000000000017",
+              "handle": "@regional_lab",
+              "title": "What changed vs last year's ensemble",
+              "postedAt": "2026-12-20T12:05:00Z"
+            }
+          ]
+        },
+        {
+          "key": "sci-bio-print",
+          "headline": "A bioprinter demo shows vascularized tissue lasting 30 days",
+          "summary": "The team credits a new perfusion chip for keeping structures intact. Regulatory path for trials remains early-stage.",
+          "why": "Notable bioengineering thread in this section.",
+          "sources": [
+            {
+              "href": "https://x.com/bio_eng/status/1991000000000000018",
+              "handle": "@bio_eng",
+              "title": "Demo video and methods appendix",
+              "postedAt": "2026-12-20T16:00:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "baseball",
+      "title": "Sports",
+      "stories": [
+        {
+          "key": "sp-league-trade",
+          "kicker": "Transactions",
+          "headline": "A contender adds a closer hours before the deadline",
+          "summary": "The deal sends two prospects and a major-league arm. The closer posted a 1.9 ERA after midseason tweaks to his splitter.",
+          "why": "Lead sports story merged from beat writers.",
+          "sources": [
+            {
+              "href": "https://x.com/trade_terminal/status/1991000000000000019",
+              "handle": "@trade_terminal",
+              "title": "Full return package and medicals",
+              "postedAt": "2026-12-20T22:05:00Z"
+            },
+            {
+              "href": "https://x.com/bullpen_watch/status/1991000000000000020",
+              "handle": "@bullpen_watch",
+              "title": "How the bullpen order shakes out",
+              "postedAt": "2026-12-20T22:40:00Z"
+            }
+          ]
+        },
+        {
+          "key": "sp-soccer-draw",
+          "headline": "A late equalizer keeps a title race within two points",
+          "summary": "The visitors scored in the 89th minute against the league leaders. Both managers rotated heavily ahead of a midweek cup tie.",
+          "why": "Top match recap in sports coverage.",
+          "sources": [
+            {
+              "href": "https://x.com/match_report/status/1991000000000000021",
+              "handle": "@match_report",
+              "title": "Highlights and xG chart",
+              "postedAt": "2026-12-20T18:55:00Z"
+            }
+          ]
+        },
+        {
+          "key": "sp-tournament-seed",
+          "headline": "Tournament seeds lock with a surprise at number three",
+          "summary": "Committee chair cited strength of schedule in the presser. The snubbed program announced it will appeal the metric inputs.",
+          "why": "College sports desk consensus story.",
+          "sources": [
+            {
+              "href": "https://x.com/selection_show/status/1991000000000000022",
+              "handle": "@selection_show",
+              "title": "Bracket reveal in two minutes",
+              "postedAt": "2026-12-20T20:20:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "people",
+      "title": "Your People",
+      "stories": [
+        {
+          "key": "pp-community-launch",
+          "kicker": "Community",
+          "headline": "A maintainer ships a long-requested CLI after a public design thread",
+          "summary": "The thread drew hundreds of replies over two weeks. The first release focuses on migration and dry-run modes.",
+          "why": "Highlighted voices from your people section.",
+          "sources": [
+            {
+              "href": "https://x.com/cli_maintainer/status/1991000000000000023",
+              "handle": "@cli_maintainer",
+              "title": "v1.0 release notes",
+              "postedAt": "2026-12-20T14:45:00Z"
+            },
+            {
+              "href": "https://x.com/oss_circle/status/1991000000000000024",
+              "handle": "@oss_circle",
+              "title": "Community reactions and upgrade tips",
+              "postedAt": "2026-12-20T15:30:00Z"
+            }
+          ]
+        },
+        {
+          "key": "pp-conference-talk",
+          "headline": "A conference talk on finite feeds hits a million views",
+          "summary": "The twenty-minute argument compares algorithmic timelines to unbounded inboxes. Slides and citations are linked in the thread.",
+          "why": "Popular post from accounts in this section.",
+          "sources": [
+            {
+              "href": "https://x.com/talk_archive/status/1991000000000000025",
+              "handle": "@talk_archive",
+              "title": "Full talk and slide deck",
+              "postedAt": "2026-12-20T10:20:00Z"
+            }
+          ]
+        },
+        {
+          "key": "pp-side-project",
+          "headline": "An indie app for local newsletters opens its public beta",
+          "summary": "The beta supports RSS and email ingestion with a print-style layout. The roadmap lists OPML import for January.",
+          "why": "Notable launch from your people feeds.",
+          "sources": [
+            {
+              "href": "https://x.com/indie_apps/status/1991000000000000026",
+              "handle": "@indie_apps",
+              "title": "Beta signup and feature list",
+              "postedAt": "2026-12-20T17:10:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

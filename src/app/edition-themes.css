@@ -1,0 +1,115 @@
+/*
+ * Newspaper theme overrides (see src/lib/edition-themes/registry.ts).
+ * Base layout lives in edition.css (Gazette defaults).
+ */
+
+/* Magazine — clean single-column feel */
+.ed[data-edition-theme="magazine"] .ed-front {
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ed[data-edition-theme="magazine"] .ed-front-side {
+  flex: none;
+  min-width: 0;
+  padding-left: 0;
+  border-left: 0;
+  border-top: 1px solid var(--color-rule);
+  padding-top: 24px;
+}
+
+.ed[data-edition-theme="magazine"] .ed-front-side > * + * {
+  padding-top: 20px;
+  border-top: 0;
+}
+
+.ed[data-edition-theme="magazine"] .ed-row {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 24px;
+}
+
+.ed[data-edition-theme="magazine"] .ed-vrule {
+  display: none;
+}
+
+.ed[data-edition-theme="magazine"] .ed-section-head {
+  border-top-width: 1px;
+}
+
+.ed[data-edition-theme="magazine"] .ed-headline,
+.ed[data-edition-theme="magazine"] .ed-story--lead .ed-headline {
+  font-family: var(--ed-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Broadsheet — strong rules, drop cap on lead summary */
+.ed[data-edition-theme="broadsheet"] {
+  --ed-photo-bg: #ddd6c8;
+}
+
+.ed[data-edition-theme="broadsheet"] .ed-rule3 {
+  height: 8px;
+  border-top-width: 4px;
+}
+
+.ed[data-edition-theme="broadsheet"] .ed-section-head {
+  border-top-width: 4px;
+}
+
+.ed[data-edition-theme="broadsheet"] .ed-story--lead .ed-summary::first-letter {
+  float: left;
+  margin: 0.05em 0.12em 0 0;
+  font-family: var(--ed-display);
+  font-size: 3.4em;
+  line-height: 0.82;
+  font-weight: 900;
+  color: var(--color-ink);
+}
+
+.ed[data-edition-theme="broadsheet"] .ed-logo {
+  font-size: 58px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Gazette — default look (headline-first editorial); no overrides required */
+
+/* Ledger — compact, warm newsprint */
+.ed[data-edition-theme="ledger"] {
+  --color-paper: #efe6d4;
+  --color-byline: #4a4438;
+  --color-rule: #c4b8a0;
+  --ed-photo-bg: #dfd4bf;
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.ed[data-edition-theme="ledger"] .ed-logo {
+  font-size: 40px;
+  line-height: 46px;
+}
+
+.ed[data-edition-theme="ledger"] .ed-story--lead .ed-headline {
+  font-size: 34px;
+  line-height: 40px;
+}
+
+.ed[data-edition-theme="ledger"] .ed-summary {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.ed[data-edition-theme="ledger"] .ed-section {
+  padding-bottom: 32px;
+}
+
+.ed[data-edition-theme="ledger"] .ed-section-title {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.ed[data-edition-theme="ledger"] .ed-row + .ed-row {
+  margin-top: 18px;
+  padding-top: 16px;
+}

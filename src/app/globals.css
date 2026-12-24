@@ -1,0 +1,69 @@
+/* Design tokens (spec "Scope"). Layouts arrive in later slices. */
+:root {
+  --color-paper: #f6f3ea;
+  --color-ink: #121212;
+  --color-byline: #5e5a52;
+  --color-rule: #c9c3b4;
+  --color-link: #1f3a5f;
+  --color-card: #ffffff;
+
+  --container-max: 1200px;
+  --gutter: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), Georgia, serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-link);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.masthead {
+  margin: 0;
+  padding: 24px 0 12px;
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.byline {
+  color: var(--color-byline);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+
+.ui {
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-rule);
+  padding: 16px;
+}

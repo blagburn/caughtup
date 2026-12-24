@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "caughtup/runner.setup.v1",
+  "title": "caughtUp edition runner setup",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["appOrigin", "publishToken", "slot", "seenStoriesPath", "xApi", "llm", "sections"],
+  "properties": {
+    "appOrigin": { "$ref": "#/$defs/envOrString" },
+    "publishToken": { "$ref": "#/$defs/envOrString" },
+    "timezone": { "type": "string", "default": "America/Chicago" },
+    "slot": { "enum": ["morning", "midday", "evening"] },
+    "seenStoriesPath": { "type": "string", "minLength": 1 },
+    "tasteUrl": { "type": "boolean", "default": false },
+    "xApi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apiRoot", "bearerToken", "userId"],
+      "properties": {
+        "apiRoot": { "$ref": "#/$defs/envOrString" },
+        "bearerToken": { "$ref": "#/$defs/envOrString" },
+        "userId": { "$ref": "#/$defs/envOrString" }
+      }
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model", "apiKey"],
+      "properties": {
+        "provider": { "enum": ["xai", "openai", "anthropic"] },
+        "model": { "type": "string", "minLength": 1 },
+        "apiKey": { "$ref": "#/$defs/envOrString" }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "title"],
+        "properties": {
+          "key": { "enum": ["front", "ai", "baseball", "faith", "markets", "people"] },
+          "title": { "type": "string", "maxLength": 40 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "envOrString": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["env"],
+          "properties": {
+            "env": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }
+          }
+        }
+      ]
+    }
+  }
+}

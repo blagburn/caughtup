@@ -1,0 +1,603 @@
+/*
+ * Edition page layout (Gazette baseline + shared structure for all themes).
+ * Theme-specific overrides: edition-themes.css via data-edition-theme.
+ */
+
+.ed {
+  --ed-display: var(--font-display), "Playfair Display", Georgia, serif;
+  --ed-serif: var(--font-body), "Libre Caslon Text", Georgia, serif;
+  --ed-sans: var(--font-ui), "Libre Franklin", system-ui, sans-serif;
+  --ed-photo-bg: #e4dfd2;
+
+  width: 100%;
+  max-width: calc(var(--container-max) + 48px);
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  color: var(--color-ink);
+}
+
+.ed p,
+.ed h1,
+.ed h2,
+.ed h3,
+.ed ul,
+.ed figure {
+  margin: 0;
+}
+
+.ed ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Masthead */
+
+.ed-mast-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 6px;
+}
+
+.ed-mast-date,
+.ed-mast-meta {
+  font-family: var(--ed-sans);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-byline);
+}
+
+.ed-mast-meta {
+  text-align: right;
+}
+
+.ed-mast-slot {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.ed-logo {
+  font-family: var(--ed-display);
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 62px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-ink);
+}
+
+.ed-phone {
+  display: none;
+}
+
+.ed-rule3 {
+  height: 6px;
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+/* Front page */
+
+.ed-front {
+  display: flex;
+  gap: 32px;
+  padding: 28px 0 48px;
+}
+
+.ed-front-main {
+  display: flex;
+  flex: 1 1 760px;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  max-width: 760px;
+}
+
+.ed-front-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ed-front-side {
+  display: flex;
+  flex: 0 1 408px;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 260px;
+  padding-left: 32px;
+  border-left: 1px solid var(--color-rule);
+}
+
+.ed-front-side > * + * {
+  padding-top: 22px;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Lead photo */
+
+.ed-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ed-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  max-height: 520px;
+  object-fit: cover;
+  background-color: var(--ed-photo-bg);
+  border: 1px solid var(--color-rule);
+}
+
+.ed-photo-caption {
+  font-family: var(--ed-serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-byline);
+}
+
+.ed-photo-caption a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ed-photo-caption a:hover,
+.ed-photo-caption a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Story thumbnail */
+
+.ed-thumb-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 180px;
+  object-fit: cover;
+  background-color: var(--ed-photo-bg);
+  border: 1px solid var(--color-rule);
+}
+
+.ed-story--grid .ed-thumb-img {
+  max-height: 160px;
+}
+
+/* Inside this edition */
+
+.ed-inside {
+  margin-top: 36px;
+  border-top: 1px solid var(--color-ink);
+}
+
+.ed-inside-label {
+  padding: 10px 0 6px;
+  font-family: var(--ed-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.ed-inside-row {
+  display: flex;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.ed-inside-section {
+  flex-shrink: 0;
+  width: 120px;
+  padding-top: 3px;
+  font-family: var(--ed-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-link);
+}
+
+.ed-inside-headline {
+  min-width: 0;
+  font-family: var(--ed-serif);
+  font-size: 18px;
+  line-height: 25px;
+  overflow-wrap: break-word;
+}
+
+.ed-inside-row:hover .ed-inside-headline,
+.ed-inside-row:focus-visible .ed-inside-headline {
+  text-decoration: underline;
+}
+
+/* Story card */
+
+.ed-story {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ed-kicker {
+  font-family: var(--ed-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-link);
+}
+
+.ed-headline {
+  font-family: var(--ed-serif);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.ed-story--lead .ed-headline {
+  font-size: 44px;
+  line-height: 50px;
+}
+
+.ed-story--side .ed-headline {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.ed-summary {
+  font-family: var(--ed-serif);
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.ed-note {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--ed-sans);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ed-note-label {
+  flex-shrink: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+.ed-note-text {
+  min-width: 0;
+  color: var(--color-byline);
+  overflow-wrap: break-word;
+}
+
+/* The note can run long: let it wrap under its label instead of a narrow column. */
+.ed-note--new {
+  display: block;
+}
+
+.ed-note--new .ed-note-label {
+  margin-right: 12px;
+  color: var(--color-link);
+}
+
+.ed-note--new .ed-note-text {
+  color: var(--color-ink);
+}
+
+/* Sources */
+
+.ed-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--ed-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.ed-sources a {
+  color: var(--color-link);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+/* Sections */
+
+.ed-section {
+  padding-bottom: 48px;
+  scroll-margin-top: 16px;
+}
+
+.ed-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0 20px;
+  border-top: 3px solid var(--color-ink);
+}
+
+.ed-section-title {
+  font-family: var(--ed-serif);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 36px;
+  color: var(--color-ink);
+}
+
+.ed-section-count {
+  flex-shrink: 0;
+  font-family: var(--ed-sans);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-byline);
+}
+
+.ed-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 1px minmax(0, 1fr)
+    1px minmax(0, 1fr);
+  column-gap: 24px;
+}
+
+.ed-row + .ed-row {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.ed-vrule {
+  background-color: var(--color-rule);
+}
+
+/* Footer */
+
+.ed-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 0;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  text-align: center;
+}
+
+.ed-foot-title {
+  font-family: var(--ed-display);
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 42px;
+  color: var(--color-ink);
+}
+
+.ed-foot-line {
+  font-family: var(--ed-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-byline);
+}
+
+/* Narrower desktops */
+
+@media (max-width: 1040px) {
+  .ed-story--lead .ed-headline {
+    font-size: 36px;
+    line-height: 42px;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 640px) {
+  .ed {
+    padding: 24px 24px 48px;
+  }
+
+  .ed-mast-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ed-mast-date,
+  .ed-desk {
+    display: none;
+  }
+
+  .ed-phone {
+    display: inline;
+  }
+
+  .ed-mast-meta {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .ed-mast-slot {
+    letter-spacing: 0.12em;
+  }
+
+  .ed-logo {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.01em;
+    text-align: left;
+  }
+
+  /* Single column: lead, then the other front stories, then Inside this edition. */
+  .ed-front {
+    flex-direction: column;
+    gap: 20px;
+    padding: 18px 0 40px;
+  }
+
+  .ed-front-main {
+    display: contents;
+  }
+
+  .ed-front-lead {
+    order: 1;
+  }
+
+  .ed-front-side {
+    order: 2;
+    flex: none;
+    gap: 20px;
+    min-width: 0;
+    padding-top: 20px;
+    padding-left: 0;
+    border-top: 1px solid var(--color-rule);
+    border-left: 0;
+  }
+
+  .ed-front-side > * + * {
+    padding-top: 20px;
+  }
+
+  .ed-inside {
+    order: 3;
+    margin-top: 12px;
+  }
+
+  .ed-inside-row {
+    gap: 14px;
+  }
+
+  .ed-inside-section {
+    width: 92px;
+  }
+
+  .ed-inside-headline {
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .ed-story--lead .ed-headline {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .ed-section {
+    padding-bottom: 40px;
+  }
+
+  .ed-section-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .ed-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .ed-vrule {
+    height: 1px;
+  }
+
+  .ed-row + .ed-row {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .ed-foot {
+    gap: 8px;
+    padding: 28px 0;
+  }
+
+  .ed-foot-title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .ed-foot-line {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+/* Taste taps: "More like this" / "Less like this" (specs/taste-taps.md UI) */
+
+.ed-taste {
+  margin-top: 8px;
+  font-family: var(--ed-sans);
+}
+
+.ed-taste-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ed-taste-btn {
+  flex: 0 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-byline);
+  font-family: var(--ed-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ed-taste-btn[aria-pressed="true"] {
+  border-color: var(--color-link);
+  background: var(--color-card);
+  color: var(--color-link);
+}
+
+.ed-taste-btn:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* Reserved so the error line never shifts the layout when it appears. */
+.ed-taste-status {
+  min-height: 18px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-byline);
+}
+
+.ed-taste-status a {
+  color: var(--color-link);
+  text-decoration: underline;
+}

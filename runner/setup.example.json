@@ -1,0 +1,26 @@
+{
+  "appOrigin": { "env": "APP_ORIGIN" },
+  "publishToken": { "env": "CAUGHTUP_PUBLISH_TOKEN" },
+  "timezone": "America/Chicago",
+  "slot": "morning",
+  "seenStoriesPath": "runner/seen-stories.json",
+  "tasteUrl": false,
+  "xApi": {
+    "apiRoot": { "env": "X_API_ROOT" },
+    "bearerToken": { "env": "X_API_BEARER" },
+    "userId": { "env": "X_USER_ID" }
+  },
+  "llm": {
+    "provider": "xai",
+    "model": "grok-3-latest",
+    "apiKey": { "env": "XAI_API_KEY" }
+  },
+  "sections": [
+    { "key": "front", "title": "Front Page" },
+    { "key": "ai", "title": "AI & Tech" },
+    { "key": "baseball", "title": "Baseball" },
+    { "key": "faith", "title": "Faith" },
+    { "key": "markets", "title": "Markets" },
+    { "key": "people", "title": "People" }
+  ]
+}

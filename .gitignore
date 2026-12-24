@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.log
+coverage/
+supabase/.temp/
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+supabase/.branches/
+runner/setup.json
+runner/seen-stories.json

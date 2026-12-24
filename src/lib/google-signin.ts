@@ -1,0 +1,137 @@
+import { parseAppOrigin } from "@/lib/http";
+
+/**
+ * Google sign-in helpers (specs/google-sign-in.md A.3, A.4, A.6). Pure, so they
+ * unit-test without Next.
+ */
+
+const AUTHORIZE_PATH = "/auth/v1/authorize";
+
+/** Printable ASCII only (0x21-0x7e): no space, control, DEL or non-ASCII. */
+const PRINTABLE_ASCII = /^[\x21-\x7e]+$/;
+
+/** Shape of the SDK's PKCE flow id (`sb_flow_id`), the same rule auth-js uses. */
+export const PKCE_FLOW_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
+
+export interface GoogleOAuthParams {
+  provider: "google";
+  options: {
+    redirectTo: string;
+    skipBrowserRedirect: true;
+  };
+}
+
+/**
+ * Arguments for `supabase.auth.signInWithOAuth`. `redirectTo` is exactly
+ * `origin + "/auth/callback"`; the SDK appends `?sb_flow_id=<flowId>` to it.
+ * Deliberately no `queryParams` (no `login_hint`, no `prompt`) and no
+ * `scopes`.
+ */
+export function buildGoogleOAuthParams(origin: string): GoogleOAuthParams {
+  return {
+    provider: "google",
+    options: {
+      redirectTo: `${origin}/auth/callback`,
+      skipBrowserRedirect: true,
+    },
+  };
+}
+
+/** The single value of `name`, or null when it is missing or repeated. */
+function singleParam(params: URLSearchParams, name: string): string | null {
+  const values = params.getAll(name);
+  return values.length === 1 ? (values[0] ?? null) : null;
+}
+
+/**
+ * The raw authority and path of `url` as written, before any WHATWG
+ * normalization (dot segments, %2e, backslashes, stripped tabs). `url` must
+ * start with exactly `protocol + "//"`; otherwise null.
+ */
+function rawAuthorityAndPath(
+  url: string,
+  protocol: string,
+): { authority: string; path: string } | null {
+  const prefix = `${protocol}//`;
+  if (!url.startsWith(prefix)) return null;
+  const rest = url.slice(prefix.length);
+
+  const authorityEnd = rest.search(/[/?#]/);
+  const authority = authorityEnd === -1 ? rest : rest.slice(0, authorityEnd);
+  const afterAuthority = authorityEnd === -1 ? "" : rest.slice(authorityEnd);
+
+  const pathEnd = afterAuthority.search(/[?#]/);
+  const path = pathEnd === -1 ? afterAuthority : afterAuthority.slice(0, pathEnd);
+  return { authority, path };
+}
+
+/**
+ * True when `redirectTo` is exactly `origin + "/auth/callback?sb_flow_id=" +
+ * <flow id>`, with nothing else in it: no other parameter, no second
+ * `sb_flow_id`, no fragment.
+ */
+function isFlowCallbackUrl(redirectTo: string | null, origin: string): boolean {
+  if (redirectTo === null) return false;
+  const prefix = `${origin}/auth/callback?sb_flow_id=`;
+  if (!redirectTo.startsWith(prefix)) return false;
+  return PKCE_FLOW_ID_PATTERN.test(redirectTo.slice(prefix.length));
+}
+
+/**
+ * True only for the Supabase Google authorize URL this app expects to send
+ * the browser to: an absolute URL with no userinfo, on exactly the Supabase
+ * origin (https, or http only when the Supabase URL itself is http, for local
+ * development), path exactly `/auth/v1/authorize`, `provider=google`, and
+ * `redirect_to` exactly `appOrigin + "/auth/callback?sb_flow_id=" + <flow id>`
+ * (flow id matching PKCE_FLOW_ID_PATTERN, no other parameter). The bare
+ * callback is refused. Anything else, including a missing or invalid
+ * `supabaseUrl` / `appOrigin`, is refused.
+ *
+ * The raw string is checked too, so URL parsing cannot normalize a bad
+ * spelling into a good one: printable ASCII only (0x21-0x7e), no backslash,
+ * no fragment (even an empty one), no `@` anywhere in the raw authority
+ * (including empty userinfo), and a raw path of exactly `/auth/v1/authorize`
+ * (no dot segments, no `%2e`).
+ */
+export function isSupabaseAuthorizeUrl(
+  url: string | null | undefined,
+  supabaseUrl: string | null | undefined,
+  appOrigin: string | null | undefined,
+): boolean {
+  if (typeof url !== "string" || url.length === 0) return false;
+  if (!PRINTABLE_ASCII.test(url)) return false;
+  if (url.includes("\\") || url.includes("#")) return false;
+
+  const supabaseOrigin = parseAppOrigin(supabaseUrl ?? undefined);
+  const origin = parseAppOrigin(appOrigin ?? undefined);
+  if (supabaseOrigin === null || origin === null) return false;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+
+  const supabaseProtocol = new URL(supabaseOrigin).protocol;
+  const protocolOk =
+    parsed.protocol === "https:" ||
+    (parsed.protocol === "http:" && supabaseProtocol === "http:");
+  if (!protocolOk) return false;
+
+  const raw = rawAuthorityAndPath(url, parsed.protocol);
+  if (raw === null) return false;
+  if (raw.authority.includes("@")) return false;
+  if (raw.path !== AUTHORIZE_PATH) return false;
+
+  if (parsed.username !== "" || parsed.password !== "") return false;
+  if (parsed.origin !== supabaseOrigin) return false;
+  if (parsed.pathname !== AUTHORIZE_PATH) return false;
+
+  if (singleParam(parsed.searchParams, "provider") !== "google") return false;
+  if (!isFlowCallbackUrl(singleParam(parsed.searchParams, "redirect_to"), origin)) {
+    return false;
+  }
+
+  return true;
+}

@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "slot": "evening",
+  "publishedAt": "2026-11-25T00:30:00Z",
+  "nextEditionAt": "2026-11-25T12:30:00Z",
+  "readsUsed": 22,
+  "sections": [
+    {
+      "key": "front",
+      "title": "Front Page",
+      "stories": [
+        {
+          "key": "anthropic-first-day",
+          "kicker": "Markets & AI",
+          "headline": "Anthropic's first day: up 34%, closed up 17%",
+          "summary": "Anthropic closed its first trading day up 17%, for a market value around $1.3 trillion. Shares opened 34% above the $83 IPO price and briefly passed a $2 trillion value before fading.",
+          "why": "Biggest AI money story of the week, and you follow Anthropic.",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/Fixture_Lead-01.jpg?format=jpg&name=large",
+            "caption": "The opening bell, with the ticker on the big board for the first time.",
+            "sourceUrl": "https://x.com/markets_desk/status/1861000000000000001"
+          },
+          "sources": [
+            {
+              "href": "https://x.com/markets_desk/status/1861000000000000001",
+              "handle": "@markets_desk",
+              "title": "Opening print: $111.50, up 34% on the IPO price",
+              "postedAt": "2026-11-24T14:31:00Z"
+            },
+            {
+              "href": "https://x.com/ipo_watch/status/1861000000000000002",
+              "handle": "@ipo_watch",
+              "title": "Closing bell: up 17%, about $1.3T market value",
+              "postedAt": "2026-11-24T21:02:00Z"
+            },
+            {
+              "href": "https://twitter.com/ai_notes/status/1861000000000000003",
+              "handle": "@ai_notes",
+              "title": "Why the company says it went public now",
+              "postedAt": "2026-11-24T22:15:00Z"
+            }
+          ]
+        },
+        {
+          "key": "dow-below-50000",
+          "kicker": "Markets",
+          "headline": "Dow falls 1,100 and closes below 50,000",
+          "summary": "The Dow closed below 50,000 for the first time since June. The S&P 500 fell 2%, its sixth straight loss.",
+          "why": "Biggest market move of the week.",
+          "newSince": "This morning it was down 400; selling picked up after 2 PM.",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/Fixture_Side-01.jpg?format=jpg&name=large",
+            "caption": "Traders on the exchange floor watching the close below 50,000.",
+            "sourceUrl": "https://x.com/markets_desk/status/1861000000000000004"
+          },
+          "sources": [
+            {
+              "href": "https://x.com/markets_desk/status/1861000000000000004",
+              "handle": "@markets_desk",
+              "title": "Dow closes at 49,812",
+              "postedAt": "2026-11-24T21:01:00Z"
+            },
+            {
+              "href": "https://x.com/chart_room/status/1861000000000000005",
+              "handle": "@chart_room",
+              "title": "Six straight losses for the S&P 500",
+              "postedAt": "2026-11-24T21:20:00Z"
+            }
+          ]
+        },
+        {
+          "key": "grok-bot-calls",
+          "kicker": "AI & Tech",
+          "headline": "Grok Bot can now call a business for you",
+          "summary": "It places the call, can hand it off to you, and shows a live transcript. A 7-minute walkthrough shows it end to end.",
+          "why": "Three accounts you follow are on it.",
+          "sources": [
+            {
+              "href": "https://x.com/product_demos/status/1861000000000000006",
+              "handle": "@product_demos",
+              "title": "7-minute walkthrough of phone calls",
+              "postedAt": "2026-11-24T17:45:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Tech",
+      "stories": [
+        {
+          "key": "apple-ai-agent",
+          "kicker": "Platforms",
+          "headline": "Apple is building its own AI agent",
+          "summary": "The agent would run actions across apps on the phone. Testing starts with employees early next year.",
+          "why": "You asked to follow assistant news.",
+          "photo": {
+            "url": "https://pbs.twimg.com/media/Fixture_Grid-01.jpg?format=jpg&name=large",
+            "caption": "An employee testing the new on-device assistant prototype.",
+            "sourceUrl": "https://x.com/device_beat/status/1861000000000000007"
+          },
+          "sources": [
+            {
+              "href": "https://x.com/device_beat/status/1861000000000000007",
+              "handle": "@device_beat",
+              "title": "Apple's agent plan, in four points",
+              "postedAt": "2026-11-24T15:10:00Z"
+            }
+          ]
+        },
+        {
+          "key": "open-weights-release",
+          "headline": "A new open-weights model tops the coding leaderboard",
+          "summary": "It is small enough to run on one GPU. The lab published the training recipe alongside the weights.",
+          "why": "Two researchers you follow ran it today.",
+          "sources": [
+            {
+              "href": "https://x.com/model_notes/status/1861000000000000008",
+              "handle": "@model_notes",
+              "title": "First impressions after a day of use",
+              "postedAt": "2026-11-24T19:00:00Z"
+            },
+            {
+              "href": "https://x.com/bench_runner/status/1861000000000000009",
+              "handle": "@bench_runner",
+              "title": "Leaderboard update",
+              "postedAt": "2026-11-24T20:40:00Z"
+            }
+          ]
+        },
+        {
+          "key": "ai-engineer-talk",
+          "kicker": "Talks",
+          "headline": "An AI Engineer talk on agent design hits 1 million views",
+          "summary": "The 20-minute talk walks through how a small team ships agents weekly. Slides are linked in the thread.",
+          "why": "From an account you bookmark.",
+          "sources": [
+            {
+              "href": "https://x.com/talk_clips/status/1861000000000000010",
+              "handle": "@talk_clips",
+              "title": "Full talk and slides",
+              "postedAt": "2026-11-24T16:05:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "baseball",
+      "title": "Baseball",
+      "stories": [
+        {
+          "key": "vesia-three-years",
+          "kicker": "Hot stove",
+          "headline": "Vesia wants three years; Cubs eye Duran and Sato",
+          "summary": "Lefty reliever Alex Vesia is seeking a three-year deal. The Cubs are interested in Jarren Duran and Teruaki Sato.",
+          "why": "Your hot-stove feeds: Passan and MLB Trade Rumors.",
+          "sources": [
+            {
+              "href": "https://x.com/hotstove_feed/status/1861000000000000011",
+              "handle": "@hotstove_feed",
+              "title": "Vesia's ask: three years",
+              "postedAt": "2026-11-24T18:00:00Z"
+            },
+            {
+              "href": "https://x.com/trade_rumors/status/1861000000000000012",
+              "handle": "@trade_rumors",
+              "title": "Cubs check in on Duran and Sato",
+              "postedAt": "2026-11-24T18:30:00Z"
+            }
+          ]
+        },
+        {
+          "key": "rose-pardon",
+          "kicker": "New today",
+          "headline": "Trump pardons Pete Rose, but his betting ban stays",
+          "summary": "The pardon covers Rose's 1990 federal tax conviction. It doesn't change his lifetime ban or his Hall of Fame status.",
+          "why": "All over baseball X this afternoon.",
+          "newSince": "This morning it was only reported as under consideration.",
+          "sources": [
+            {
+              "href": "https://x.com/baseball_wire/status/1861000000000000013",
+              "handle": "@baseball_wire",
+              "title": "Pardon signed",
+              "postedAt": "2026-11-24T20:00:00Z"
+            }
+          ]
+        },
+        {
+          "key": "gessner-glove-side",
+          "kicker": "Development",
+          "headline": "A glove-side fix took Josh Gessner from the low 70s to the 90s",
+          "summary": "Gessner explains the change. Arkansas's Matt Hobbs makes the case that the sinker is coming back.",
+          "why": "From accounts you bookmark.",
+          "sources": [
+            {
+              "href": "https://x.com/pitching_lab/status/1861000000000000014",
+              "handle": "@pitching_lab",
+              "title": "Gessner breaks down the fix",
+              "postedAt": "2026-11-24T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "key": "winter-meetings-preview",
+          "headline": "Winter meetings preview: five teams with the most to do",
+          "summary": "Starting pitching is the thinnest market in years, and four contenders need two arms each.",
+          "why": "You follow three of the five teams.",
+          "sources": [
+            {
+              "href": "https://x.com/baseball_wire/status/1861000000000000015",
+              "handle": "@baseball_wire",
+              "title": "The five teams to watch",
+              "postedAt": "2026-11-24T22:00:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "faith",
+      "title": "Faith",
+      "stories": []
+    },
+    {
+      "key": "markets",
+      "title": "Markets",
+      "stories": [
+        {
+          "key": "treasury-yields",
+          "kicker": "Rates",
+          "headline": "Ten-year yield drops to its lowest since August",
+          "summary": "Buyers moved into bonds as stocks fell. The ten-year closed at 3.71%.",
+          "why": "You track rates for the mortgage refinance.",
+          "sources": [
+            {
+              "href": "https://x.com/rates_desk/status/1861000000000000016",
+              "handle": "@rates_desk",
+              "title": "Ten-year at 3.71%",
+              "postedAt": "2026-11-24T21:10:00Z"
+            }
+          ]
+        },
+        {
+          "key": "oil-slide",
+          "headline": "Oil slides 3% on a surprise inventory build",
+          "summary": "Crude stocks rose by 4 million barrels last week, against forecasts of a small draw.",
+          "why": "Energy is your largest sector holding.",
+          "sources": [
+            {
+              "href": "https://x.com/energy_tape/status/1861000000000000017",
+              "handle": "@energy_tape",
+              "title": "Inventory report, in one chart",
+              "postedAt": "2026-11-24T15:35:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "people",
+      "title": "Your people",
+      "stories": [
+        {
+          "key": "friend-launch",
+          "kicker": "Launch",
+          "headline": "A friend's note-taking app hits number one on Product Hunt",
+          "summary": "The launch post drew 2,000 upvotes. The team is hiring two engineers.",
+          "why": "You follow the founder.",
+          "sources": [
+            {
+              "href": "https://x.com/notes_founder/status/1861000000000000018",
+              "handle": "@notes_founder",
+              "title": "We're number one today",
+              "postedAt": "2026-11-24T17:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+# Twice-daily BYOK edition runner (opt-in). Forks without secrets exit cleanly.
+# See runner/README.md and specs/edition-runner.md.
+
+name: caughtUp editions
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Edition slot
+        required: true
+        default: morning
+        type: choice
+        options:
+          - morning
+          - midday
+          - evening
+  schedule:
+  # 12:00 and 00:00 UTC ≈ twice daily; tune for your timezone/DST.
+    - cron: "0 0,12 * * *"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        id: secrets
+        env:
+          APP_ORIGIN: ${{ secrets.APP_ORIGIN }}
+          CAUGHTUP_PUBLISH_TOKEN: ${{ secrets.CAUGHTUP_PUBLISH_TOKEN }}
+          X_API_ROOT: ${{ secrets.X_API_ROOT }}
+          X_API_BEARER: ${{ secrets.X_API_BEARER }}
+          X_USER_ID: ${{ secrets.X_USER_ID }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: |
+          missing=()
+          for name in APP_ORIGIN CAUGHTUP_PUBLISH_TOKEN X_API_ROOT X_API_BEARER X_USER_ID XAI_API_KEY; do
+            eval "val=\$$name"
+            if [ -z "$val" ]; then missing+=("$name"); fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Edition runner skipped: set repository secrets to enable: ${missing[*]}"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.skip != 'true'
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.secrets.outputs.skip != 'true'
+        run: npm ci
+
+      - name: Write runner/setup.json
+        if: steps.secrets.outputs.skip != 'true'
+        env:
+          SLOT: ${{ github.event.inputs.slot || 'morning' }}
+        run: |
+          node <<'NODE'
+          import { writeFileSync } from "node:fs";
+          const slot = process.env.SLOT ?? "morning";
+          const setup = {
+            appOrigin: { env: "APP_ORIGIN" },
+            publishToken: { env: "CAUGHTUP_PUBLISH_TOKEN" },
+            timezone: "America/Chicago",
+            slot,
+            seenStoriesPath: "runner/seen-stories.json",
+            tasteUrl: true,
+            xApi: {
+              apiRoot: { env: "X_API_ROOT" },
+              bearerToken: { env: "X_API_BEARER" },
+              userId: { env: "X_USER_ID" },
+            },
+            llm: { provider: "xai", model: "grok-3-latest", apiKey: { env: "XAI_API_KEY" } },
+            sections: [
+              { key: "front", title: "Front Page" },
+              { key: "ai", title: "AI & Tech" },
+              { key: "baseball", title: "Baseball" },
+              { key: "faith", title: "Faith" },
+              { key: "markets", title: "Markets" },
+              { key: "people", title: "People" },
+            ],
+          };
+          writeFileSync("runner/setup.json", JSON.stringify(setup, null, 2));
+          writeFileSync("runner/seen-stories.json", JSON.stringify({ storyKeys: [] }, null, 2) + "\n");
+          NODE
+
+      - name: Generate and publish edition
+        if: steps.secrets.outputs.skip != 'true'
+        env:
+          APP_ORIGIN: ${{ secrets.APP_ORIGIN }}
+          CAUGHTUP_PUBLISH_TOKEN: ${{ secrets.CAUGHTUP_PUBLISH_TOKEN }}
+          X_API_ROOT: ${{ secrets.X_API_ROOT }}
+          X_API_BEARER: ${{ secrets.X_API_BEARER }}
+          X_USER_ID: ${{ secrets.X_USER_ID }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: npm run generate:edition -- --setup runner/setup.json
+
+      - name: Upload seen-stories artifact
+        if: steps.secrets.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: seen-stories-${{ github.run_id }}
+          path: runner/seen-stories.json
+          if-no-files-found: ignore

@@ -1,0 +1,86 @@
+# Example workflow — copy to generate-edition.yml and add secrets before enabling.
+# caughtUp edition runner (BYOK). See runner/README.md and specs/edition-runner.md.
+#
+# Cron (UTC): 0 12,0 * * * — twice daily. America/Chicago 6:30 AM/PM shifts with DST;
+# fixed UTC does not track DST exactly; adjust cron seasonally or run workflow_dispatch.
+
+name: Generate edition (example)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Edition slot
+        required: true
+        default: morning
+        type: choice
+        options:
+          - morning
+          - evening
+  schedule:
+    - cron: "0 12,0 * * *"
+
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   APP_ORIGIN, CAUGHTUP_PUBLISH_TOKEN, X_API_ROOT, X_API_BEARER, X_USER_ID, XAI_API_KEY
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Write runner/setup.json from template
+        env:
+          SLOT: ${{ github.event.inputs.slot || 'morning' }}
+        run: |
+          node <<'NODE'
+          import { writeFileSync } from "node:fs";
+          const slot = process.env.SLOT ?? "morning";
+          const setup = {
+            appOrigin: { env: "APP_ORIGIN" },
+            publishToken: { env: "CAUGHTUP_PUBLISH_TOKEN" },
+            timezone: "America/Chicago",
+            slot,
+            seenStoriesPath: "runner/seen-stories.json",
+            tasteUrl: false,
+            xApi: {
+              apiRoot: { env: "X_API_ROOT" },
+              bearerToken: { env: "X_API_BEARER" },
+              userId: { env: "X_USER_ID" },
+            },
+            llm: { provider: "xai", model: "grok-3-latest", apiKey: { env: "XAI_API_KEY" } },
+            sections: [
+              { key: "front", title: "Front Page" },
+              { key: "ai", title: "AI & Tech" },
+              { key: "baseball", title: "Baseball" },
+              { key: "faith", title: "Faith" },
+              { key: "markets", title: "Markets" },
+              { key: "people", title: "People" },
+            ],
+          };
+          writeFileSync("runner/setup.json", JSON.stringify(setup, null, 2));
+          writeFileSync("runner/seen-stories.json", JSON.stringify({ storyKeys: [] }, null, 2) + "\n");
+          NODE
+
+      - name: Generate and publish edition
+        env:
+          APP_ORIGIN: ${{ secrets.APP_ORIGIN }}
+          CAUGHTUP_PUBLISH_TOKEN: ${{ secrets.CAUGHTUP_PUBLISH_TOKEN }}
+          X_API_ROOT: ${{ secrets.X_API_ROOT }}
+          X_API_BEARER: ${{ secrets.X_API_BEARER }}
+          X_USER_ID: ${{ secrets.X_USER_ID }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: npm run generate:edition -- --setup runner/setup.json
+
+      - name: Persist seen-stories (optional)
+        uses: actions/upload-artifact@v4
+        with:
+          name: seen-stories
+          path: runner/seen-stories.json
